@@ -9,6 +9,9 @@ return [
         'label' => 'Robots Manager',
     ],
     'form' => [
+        'persistent_rules' => [
+            'label' => 'Persistent Rules',
+        ],
         'rules' => [
             'label' => 'Rules',
             'fields' => [

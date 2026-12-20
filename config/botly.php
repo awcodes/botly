@@ -10,4 +10,7 @@ return [
         'ai_crawlers' => [],
     ],
     'persistent_rules' => [],
+    'route' => [
+        'domain' => null,
+    ],
 ];

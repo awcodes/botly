@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Awcodes\Botly\Models\Botly;
+use Illuminate\Support\Facades\Route;
 
 it('serves robots.txt at the correct url', function (): void {
     $response = $this->get('/robots.txt');
@@ -38,4 +39,25 @@ it('returns an empty body when there is no data', function (): void {
 
     $response->assertStatus(200);
     expect(trim($response->content()))->toBe('');
+});
+
+it('serves robots.txt on the configured domain', function (): void {
+    config()->set('botly.route.domain', 'example.test');
+    require __DIR__ . '/../../routes/web.php';
+
+    Route::domain('example.test')->group(function (): void {
+        Route::get('/{slug}', fn (string $slug): string => 'page')->name('page');
+    });
+
+    Botly::factory()->create([
+        'rules' => [
+            ['user_agent' => '*', 'directive' => 'Disallow', 'path' => '/private'],
+        ],
+        'sitemaps' => [],
+        'ai_crawlers' => [],
+    ]);
+
+    $this->get('http://example.test/robots.txt')
+        ->assertOk()
+        ->assertSee('Disallow: /private');
 });
