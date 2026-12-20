@@ -70,3 +70,7 @@ If your project already has a `public/robots.txt`, your web server will serve th
 
 > [!TIP]
 > Visit `/robots.txt` after installing. If you see your old contents rather than what the admin page shows, a static file is still in place.
+
+## Apps that scope routes to a domain
+
+If your application wraps its routes in `Route::domain(...)` and `/robots.txt` returns a 404 or one of your own pages, a wildcard route in that group is catching the request before Botly's route. Set the [route domain](configuration.md#route-domain) so Botly's route is registered on the same domain.

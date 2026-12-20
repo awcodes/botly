@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Set default values, define rules that cannot be edited, and customize Botly's page and navigation entry.
+description: Set default values, define rules that cannot be edited, scope the robots.txt route to a domain, and customize Botly's page and navigation entry.
 ---
 
 # Configuration
