@@ -15,7 +15,7 @@ Publish the config file with:
 php artisan vendor:publish --tag="botly-config"
 ```
 
-It contains two keys:
+It contains three keys:
 
 ```php
 return [
@@ -25,6 +25,9 @@ return [
         'ai_crawlers' => [],
     ],
     'persistent_rules' => [],
+    'route' => [
+        'domain' => null,
+    ],
 ];
 ```
 
@@ -76,6 +79,19 @@ Both sources are used — rules from the config file come first, followed by rul
 | `path` | The path the directive applies to, for example `/admin` |
 
 Persistent rules are emitted before the rules stored in the database.
+
+### Route domain
+
+By default the `/robots.txt` route is registered without a domain, so it answers on any host. Laravel checks domain-scoped routes before routes without a domain, so if your application wraps its routes in `Route::domain(...)` and that group contains a wildcard route such as `/{slug}`, the wildcard will catch `/robots.txt` before Botly's route is reached.
+
+Set `route.domain` to register Botly's route on the same domain:
+
+```php
+// config/botly.php
+'route' => [
+    'domain' => parse_url(env('APP_URL'), PHP_URL_HOST),
+],
+```
 
 ## Authorization
 

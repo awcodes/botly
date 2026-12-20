@@ -127,6 +127,7 @@ class BotlyPage extends Page implements HasActions, HasSchemas
                             }),
                     ]),
                 RepeatableEntry::make('persistent_rules')
+                    ->label(__('botly::botly.form.persistent_rules.label'))
                     ->getStateUsing(fn (): array => $this->getPersistentRules())
                     ->table([
                         RepeatableEntryTableColumn::make(__('botly::botly.form.rules.fields.user_agent'))
